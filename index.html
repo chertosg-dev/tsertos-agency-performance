@@ -40,6 +40,38 @@ details{padding:13px 15px;border-radius:12px;border-color:#e3eaf3;background:#fb
 @media(max-width:900px){.layout{grid-template-columns:1fr;padding:15px;gap:14px}nav{position:static;display:flex;overflow:auto;gap:5px;border-radius:13px;scrollbar-width:thin;padding:9px}nav:before,nav:after{display:none}nav button{width:auto;white-space:nowrap;flex-shrink:0;padding:11px 14px}nav button.active{box-shadow:inset 0 -3px #367ab8}header{padding:14px 19px}header h1{font-size:20px}.split{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:620px){header{min-height:74px}header h1{font-size:18px}header h1:before{width:29px;height:29px;font-size:17px;margin-right:8px}header small{font-size:11px;margin-left:37px}.layout{padding:10px}.panel{padding:15px;border-radius:13px}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.stat{padding:12px}.stat strong{font-size:25px}.titlebar h2{font-size:21px}.row,.row3{grid-template-columns:1fr}#login{padding:22px 18px;margin:9px auto}.flex{gap:7px}button{padding:11px 12px}.tablewrap{margin:0 -4px}nav{margin-bottom:3px}}
 @media print{body{background:white!important}header,nav,#toast,.token-preferences{display:none!important}.layout{display:block;padding:0}.panel{border:0;box-shadow:none}.stat:before{display:none}.record,.stat{box-shadow:none}}
+
+/* TSERTOS v3.3 - premium orange visual language */
+:root{--ink:#25242b;--muted:#77747a;--navy:#242329;--blue:#f36b13;--line:#f0e2d9;--canvas:#faf7f5;--teal:#ec720d}
+body{background:radial-gradient(circle at 87% 1%,#ffe8da 0,transparent 35%),#faf7f5;color:#2b292a}
+header{background:linear-gradient(112deg,#24232a 0%,#30262a 66%,#8d3b14 100%);box-shadow:0 5px 22px #4f260e15}
+header h1:before{background:linear-gradient(145deg,#ff9e43,#f15907);box-shadow:0 5px 12px #f66a2d4d}
+header h1{color:#fff}header h1 span{color:#ffd0ad}
+header small{color:#eac8b5}
+nav{background:linear-gradient(160deg,#fff,#fff9f5);border:1px solid #f0dfd1;box-shadow:0 10px 24px #70330c0d;border-radius:18px}
+nav:before{color:#b17d63}
+nav button{color:#443d3b;border-radius:10px;font-weight:580}
+nav button:hover{background:#fff3e9;color:#df5305}
+nav button.active{background:linear-gradient(110deg,#ffede0,#ffdac1);color:#e95200;border-left:4px solid #f76912;box-shadow:none}
+.panel{border-color:#f0e1d8;box-shadow:0 10px 28px #5b2b1410;border-radius:18px}
+.titlebar h2{color:#2d282b}
+button{background:linear-gradient(135deg,#ff7c21,#ed5100);box-shadow:0 3px 8px #f36c2529;border-radius:10px;font-weight:650}
+button:hover{filter:brightness(.98);box-shadow:0 5px 11px #e95d2f3d}
+button.ghost,.ghost{background:#f8efea;color:#6b4635;box-shadow:none}
+button.light,.light{background:#fff;border:1px solid #f0d7c6;color:#b24a1f;box-shadow:none}
+input,textarea,select{border-color:#e9d8ce;background:#fffdfc;box-shadow:0 2px 6px #4a2d1806}
+input:focus,textarea:focus,select:focus{outline:2px solid #ffd1b4;border-color:#ef741f}
+.stat{background:linear-gradient(140deg,#fff,#fff5ef);border-color:#f2ded0;border-top:3px solid #ff7b2c;box-shadow:0 4px 11px #9345190d}
+.stat strong{color:#242329}
+.listbtn.selected{background:#fff1e8;border-color:#ffb88a}
+.pill{background:#fff0e5;color:#ad4b16}
+.bar>span,.bar.blue>span{background:linear-gradient(90deg,#ff9b48,#f05a05)}
+th{background:#fff4ed;color:#6b4935}
+.record{border-color:#f1dfd4;background:#fffdfc}
+#toast{background:#322a28}
+a{color:#d65b0c}
+@media(max-width:900px){nav button.active{box-shadow:inset 0 -3px #f16a19;border-left:0}}
+@media print{body{background:#fff!important}header,nav,.noprint,#toast{display:none!important}.stat{box-shadow:none}.panel{box-shadow:none;border:0}}
 </style><script src="https://cdn.apple-cloudkit.com/ck/2/cloudkit.js"></script></head><body>
 <header><div><h1>TSERTOS <span style="font-weight:400">Agency Performance</span></h1><small>Διαχείριση ασφαλιστών · Ιδιωτικό CloudKit</small></div><div id="cloudStatus"><span class="pill">Εκτός σύνδεσης</span></div></header>
 <div class="layout"><nav id="nav" class="hidden noprint"><button data-page="dashboard" class="active">▦ Επισκόπηση</button><button data-page="agents">♙ Ασφαλιστές</button><button data-page="meetings">▤ Συναντήσεις</button><button data-page="clients">⌕ Πελάτες / Ιστορικό</button><button data-page="tasks">☑ Εκκρεμότητες</button><button data-page="goals">◎ Ετήσιοι στόχοι</button><button data-page="reports">▣ Αναφορές PDF</button></nav>
@@ -120,7 +152,7 @@ async function initializeCloudKit(rawToken,fromSaved=false){
  }catch(e){
   $('init').disabled=false;
   $('tokenHint').classList.add('hidden');
-  if(fromSaved){forgetStoredToken();$('loginStatus').textContent='Δεν έγινε αυτόματη σύνδεση. Εισήγαγε ξανά το Web API Token.'}
+  if(fromSaved){$('loginStatus').textContent='Η αυτόματη σύνδεση απέτυχε προσωρινά. Το αποθηκευμένο API Token διατηρείται. Δοκίμασε ανανέωση ή επανασύνδεση Apple.'}
   err(e)
  }
 }
@@ -187,7 +219,30 @@ else if(n==='goalForm'){if(!data.agentID||!data.year)throw Error('Συμπλήρ
 else if(n==='reportForm'){if(!data.agentID)throw Error('Επίλεξε ασφαλιστή.');if(!data.from||!data.to||data.from>data.to)throw Error('Έλεγξε τις ημερομηνίες.');$('reportOutput').innerHTML=`<div class="panel printReport"><div class="flex noprint">${button('🖨 Εκτύπωση / PDF','print')}${button('Απόκρυψη προεπισκόπησης','hidePreview','ghost')}</div>${reportHTML(data.agentID,data.from,data.to,form.elements.personal.checked)}</div>`;toast('Η αναφορά δημιουργήθηκε. Επίλεξε Εκτύπωση / PDF.');return}
 if(result){toast('Αποθηκεύτηκε επιτυχώς στο ιδιωτικό iCloud.');render()}}
 catch(e){err(e)}}
-function bind(){document.querySelectorAll('#content form').forEach(form=>form.addEventListener('submit',async e=>{e.preventDefault();const button=form.querySelector('button[type=submit]');if(button)button.disabled=true;await onForm(form);if(button&&button.isConnected)button.disabled=false}));document.querySelectorAll('[data-action]').forEach(x=>x.addEventListener('click',async()=>{const [act,key]=x.dataset.action.split('|');try{if(act==='reload')await reload();else if(act==='pickAgent'){state.agent=key;render()}else if(act==='editAgent'){state.editing=key;pageKeep('agents')}else if(act==='cancelEdit'){state.editing=null;render()}else if(act==='agentMeetings'){state.agent=key;page('meetings')}else if(act==='newMeeting'){state.meeting='';state.editing='newMeeting';render()}else if(act==='openMeeting'){state.meeting=key;page('meetings')}else if(act==='clientDetails'){state.meeting=key;render()}else if(act==='searchClient'){state.client=$('clientQuery').value;state.meeting='';render()}else if(act==='finishTask'){const old=find('Tasks',key);if(!old)return;await save('Tasks',Object.fromEntries(FIELDS.Tasks.map(k=>[k,f(old,k)]).concat([['status','Ολοκληρώθηκε'],['completedAt',new Date().toISOString()]])),old);toast('Η εκκρεμότητα ολοκληρώθηκε.');render()}else if(act==='editGoal'){state.editing=key;render()}else if(act==='meetingPDF'){const m=find('Meetings',key);state.agent=f(m,'agentID');page('reports');toast('Στην αναφορά επίλεξε ημερομηνίες που καλύπτουν τη συνάντηση.')}else if(act==='print')window.print();else if(act==='hidePreview')$('reportOutput').innerHTML=''}catch(e){err(e)}}));const filter=$('meetingAgentFilter');if(filter)filter.onchange=()=>{state.agent=filter.value;state.meeting='';render()};const clientQ=$('clientQuery');if(clientQ)clientQ.onkeydown=e=>{if(e.key==='Enter'){state.client=clientQ.value;state.meeting='';render()}}}
+function printReportInWindow(){
+ const preview=document.querySelector('#reportOutput .reportSheet');
+ if(!preview){toast('Πρώτα πάτησε «Προβολή αναφοράς».',true);return;}
+ // Open synchronously from the user's click so Chrome does not block the print window.
+ const win=window.open('','_blank');
+ if(!win){toast('Ο Chrome μπλόκαρε το παράθυρο PDF. Επίτρεψε αναδυόμενα παράθυρα για αυτή τη σελίδα.',true);return;}
+ const report=preview.cloneNode(true);
+ const doc=win.document;
+ doc.open();
+ doc.write(`<!doctype html><html lang="el"><head><meta charset="utf-8"><title>TSERTOS - Αναφορά δραστηριότητας</title><style>
+ @page{size:A4;margin:14mm 13mm}*{box-sizing:border-box}html,body{margin:0;padding:0;background:#fff;color:#252525;font-family:Arial,Helvetica,sans-serif;font-size:10pt;line-height:1.45}
+ h2{color:#2e2e2e;font-size:19pt;margin:0 0 11pt;border-left:5px solid #f36b13;padding-left:10pt}h3{font-size:12pt;color:#333;margin:18pt 0 9pt;break-after:avoid}
+ p{margin:7pt 0}hr{border:0;border-top:1px solid #c9c9c9;margin:14pt 0}.muted{color:#666}.small{font-size:9pt}
+ .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8pt;margin:12pt 0}.stat{border:1px solid #f4cba9;background:#fff9f5;border-radius:6pt;padding:11pt 8pt;break-inside:avoid}.stat strong{font-size:19pt;display:block;margin-top:3pt;color:#de5300}
+ table{width:100%;border-collapse:collapse;font-size:9pt;table-layout:auto}th,td{border-bottom:1px solid #ddd;padding:7pt 5pt;text-align:left;overflow-wrap:anywhere}th{background:#fff0e6}thead{display:table-header-group}
+ .record{break-inside:avoid;border:1px solid #ddd;border-radius:5pt;padding:9pt;margin:9pt 0}.record h3{margin:2pt 0 8pt}.tablewrap{width:100%}
+ @media print{body{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+ </style></head><body><main id="printArea"></main><script>
+ window.addEventListener('load',()=>setTimeout(()=>{window.focus();window.print();},350));
+ <\/script></body></html>`);
+ doc.close();
+ doc.getElementById('printArea').appendChild(doc.importNode(report,true));
+}
+function bind(){document.querySelectorAll('#content form').forEach(form=>form.addEventListener('submit',async e=>{e.preventDefault();const button=form.querySelector('button[type=submit]');if(button)button.disabled=true;await onForm(form);if(button&&button.isConnected)button.disabled=false}));document.querySelectorAll('[data-action]').forEach(x=>x.addEventListener('click',async()=>{const [act,key]=x.dataset.action.split('|');try{if(act==='reload')await reload();else if(act==='pickAgent'){state.agent=key;render()}else if(act==='editAgent'){state.editing=key;pageKeep('agents')}else if(act==='cancelEdit'){state.editing=null;render()}else if(act==='agentMeetings'){state.agent=key;page('meetings')}else if(act==='newMeeting'){state.meeting='';state.editing='newMeeting';render()}else if(act==='openMeeting'){state.meeting=key;page('meetings')}else if(act==='clientDetails'){state.meeting=key;render()}else if(act==='searchClient'){state.client=$('clientQuery').value;state.meeting='';render()}else if(act==='finishTask'){const old=find('Tasks',key);if(!old)return;await save('Tasks',Object.fromEntries(FIELDS.Tasks.map(k=>[k,f(old,k)]).concat([['status','Ολοκληρώθηκε'],['completedAt',new Date().toISOString()]])),old);toast('Η εκκρεμότητα ολοκληρώθηκε.');render()}else if(act==='editGoal'){state.editing=key;render()}else if(act==='meetingPDF'){const m=find('Meetings',key);state.agent=f(m,'agentID');page('reports');toast('Στην αναφορά επίλεξε ημερομηνίες που καλύπτουν τη συνάντηση.')}else if(act==='print')printReportInWindow();else if(act==='hidePreview')$('reportOutput').innerHTML=''}catch(e){err(e)}}));const filter=$('meetingAgentFilter');if(filter)filter.onchange=()=>{state.agent=filter.value;state.meeting='';render()};const clientQ=$('clientQuery');if(clientQ)clientQ.onkeydown=e=>{if(e.key==='Enter'){state.client=clientQ.value;state.meeting='';render()}}}
 function pageKeep(name){state.page=name;document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===name));render()}
 // Αυτόματη ανανέωση μόνο στην επισκόπηση, ώστε να μη χάνονται συμπληρωμένες φόρμες.
 setInterval(()=>{if(state.authenticated&&state.page==='dashboard'&&document.visibilityState==='visible')reload().catch(err)},60000);

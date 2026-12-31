@@ -1,11 +1,8 @@
-TSERTOS Agency Performance v3.2
+TSERTOS Agency Performance v3.3
 
-1. Κατέβασε το index.html.
-2. Αντικατάστησε το index.html στο δημόσιο GitHub repository chertosg-dev/tsertos-agency-performance (branch main, root).
-3. Κάνε Commit changes, άνοιξε GitHub Pages και ανανέωσε με Command+Shift+R.
-4. Μόνο την πρώτη φορά σε κάθε browser βάλε το CloudKit Web API Token και επίλεξε «Να θυμάται το API Token».
-5. Στις επόμενες επισκέψεις η εφαρμογή το ανακαλεί από τοπική αποθήκευση του συγκεκριμένου browser και ενεργοποιεί αυτόματα το CloudKit. Ίσως ζητηθεί εκ νέου Apple sign-in.
-6. Το token δεν αποστέλλεται στο GitHub. Μην χρησιμοποιείς την αποθήκευση token σε κοινόχρηστο browser.
-7. Για να ξεχάσει το token, πάτησε «Διαγραφή αποθηκευμένου token». Αυτή η ενέργεια δεν διαγράφει δεδομένα iCloud.
-
-Η εφαρμογή παραμένει στο CloudKit Development. Μην εισάγεις πραγματικά προσωπικά δεδομένα πελατών πριν από τη δοκιμή και τις ρυθμίσεις παραγωγής.
+1. Ανέβασε το index.html στο δημόσιο repository GitHub Pages, αντικαθιστώντας το προηγούμενο index.html.
+2. Κάνε Commit changes και άνοιξε https://chertosg-dev.github.io/tsertos-agency-performance/
+3. Χρησιμοποίησε το ίδιο προφίλ Chrome, με ενεργοποιημένη την αποθήκευση ιστοτόπων. Αν η αποθηκευμένη σύνδεση αποτύχει, το token δεν διαγράφεται αυτόματα.
+4. Στις Αναφορές PDF, επέλεξε ασφαλιστή/περίοδο, πάτησε Προβολή αναφοράς και μετά Εκτύπωση / PDF.
+5. Το κουμπί ανοίγει νέα καρτέλα. Αν ο Chrome τη μπλοκάρει, επέτρεψε pop-ups για chertosg-dev.github.io. Στον διάλογο εκτύπωσης επέλεξε Αποθήκευση ως PDF.
+6. Η βάση παραμένει στο CloudKit Development. Μη χρησιμοποιείς αληθινά προσωπικά δεδομένα πελατών πριν από τις τελικές δοκιμές και την ανάπτυξη Production.

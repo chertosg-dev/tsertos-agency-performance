@@ -1,10 +1,49 @@
 <!doctype html><html lang="el"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#102e51"><title>TSERTOS Agency Performance</title>
 <style>
 :root{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;color:#142d46;background:#f4f6fa}*{box-sizing:border-box}body{margin:0}button,input,textarea,select{font:inherit}button{cursor:pointer;border:0;border-radius:9px;padding:10px 14px;background:#1f5387;color:white}button:hover{filter:brightness(.96)}button:disabled{opacity:.55;cursor:not-allowed}.ghost{color:#224970;background:#e8eff6}.light{background:white;color:#1f5387;border:1px solid #cbd9e6}.danger{background:#a83737}header{background:#102e51;color:white;padding:19px max(16px,calc((100vw - 1260px)/2));display:flex;align-items:center;justify-content:space-between;gap:12px}header h1{font-size:23px;margin:0}header small{color:#c3d6e8}.layout{max-width:1260px;margin:auto;padding:20px;display:grid;grid-template-columns:215px 1fr;gap:18px}nav{background:#fff;border:1px solid #e0e7f0;border-radius:14px;padding:10px;align-self:start;position:sticky;top:15px}nav button{display:block;width:100%;text-align:left;background:transparent;color:#365270;margin:2px 0;padding:13px}nav button.active{background:#e5eff9;color:#164777;font-weight:700}.panel{background:#fff;border:1px solid #e0e7f0;border-radius:14px;padding:19px;margin-bottom:16px;box-shadow:0 2px 7px #1231 0%}.titlebar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:15px}.titlebar h2{margin:0;font-size:23px}.muted{color:#647991}.small{font-size:13px}.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px}.stat{background:white;border:1px solid #dae4ed;border-radius:13px;padding:15px}.stat strong{font-size:27px;display:block;margin:8px 0}.flex{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}.row3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px}label{display:block;font-weight:650;font-size:13px;margin:12px 0 6px}input,textarea,select{width:100%;padding:11px;border:1px solid #c9d6e2;border-radius:9px;background:#fff;color:#152f4c;min-width:0}textarea{min-height:84px;resize:vertical}.field{min-width:0}table{width:100%;border-collapse:collapse;font-size:14px}th{text-align:left;color:#536d84;font-weight:650;background:#f3f6fa}td,th{padding:10px;border-bottom:1px solid #e8edf2;vertical-align:top}.tablewrap{overflow:auto}.pill{display:inline-block;background:#e9f1fb;color:#23598a;border-radius:20px;padding:4px 9px;font-size:12px}.warn{background:#fff3d4;border:1px solid #e7cc88;border-radius:12px;padding:12px;margin:10px 0}.ok{background:#e8f6ec;color:#24713b}.error{background:#fde9e8;color:#8e2c2c}.notice{border-radius:11px;padding:11px;margin:10px 0}.hidden{display:none!important}.record{border:1px solid #e3eaf3;border-radius:11px;padding:13px;margin:10px 0}.record h3{margin:0 0 7px;font-size:16px}.record p{margin:7px 0;white-space:pre-wrap}.sectionhead{font-size:17px;margin:22px 0 10px}.split{display:grid;grid-template-columns:320px 1fr;gap:15px}.listbtn{display:block;width:100%;border:1px solid #e2e8ef;background:white;color:#213b57;text-align:left;margin-bottom:8px;padding:13px;border-radius:10px}.listbtn.selected{background:#e8f1fb;border-color:#95b9de}.bar{height:11px;border-radius:8px;background:#e1eaf2;overflow:hidden}.bar>span{display:block;height:100%;background:#198d86}.bar.blue>span{background:#3971c4}.maxw{max-width:760px}.print-only{display:none}#toast{position:fixed;bottom:18px;right:18px;max-width:440px;padding:13px 18px;background:#173c60;color:white;border-radius:11px;box-shadow:0 8px 24px #1234;display:none;z-index:99;white-space:pre-wrap}#signin,#signout{margin:7px 0}#signin>*,#signout>*{max-width:210px}a{color:#18598c}.check{width:auto;margin-right:6px}details{border:1px solid #e3eaf3;border-radius:10px;padding:11px;margin:10px 0}summary{cursor:pointer;font-weight:650}@media(max-width:850px){.layout{grid-template-columns:1fr;padding:12px}nav{position:static;display:flex;overflow:auto;gap:3px}nav button{width:auto;white-space:nowrap}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.split,.row3{grid-template-columns:1fr}.row{grid-template-columns:1fr}header{padding:15px}}@media print{body{background:white;color:black;font-size:11pt}header,nav,.noprint,#toast{display:none!important}.layout{display:block;padding:0}.panel{border:0;box-shadow:none;padding:0;margin:0}.print-only{display:block}.printReport{display:block!important}.noPrintReport{display:none!important}.reportSheet{padding:8mm}h2{font-size:18pt}table{font-size:10pt}td,th{padding:7px}.record{break-inside:avoid} .warn{display:none}}
+
+/* TSERTOS v3.2 — responsive interface refresh */
+:root{--ink:#17283f;--muted:#68788c;--navy:#132e50;--blue:#2768ad;--line:#e4e9f2;--surface:#fff;--canvas:#f5f7fb;--teal:#138c84;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:var(--ink);background:var(--canvas)}
+body{background:radial-gradient(circle at 85% -10%,#e8f0fc 0,transparent 36%),var(--canvas);min-height:100vh;letter-spacing:-.012em}
+header{background:#112e51;min-height:82px;padding:17px max(24px,calc((100vw - 1380px)/2));border-bottom:1px solid #244c74;box-shadow:0 7px 25px rgba(17,46,81,.08)}
+header h1{font-size:23px;letter-spacing:-.045em;font-weight:800}header h1:before{content:'T';display:inline-grid;place-items:center;width:34px;height:34px;border-radius:10px;background:linear-gradient(140deg,#76b9ef,#2a72ae);margin-right:12px;color:#fff;font-size:21px;box-shadow:inset 0 1px 2px #fff5}
+header small{display:block;margin-left:47px;font-size:12px;letter-spacing:.015em;color:#d0def0}
+header .pill{background:#dff4e9;color:#17674b;font-weight:700;border-radius:100px;padding:7px 12px}
+.layout{max-width:1380px;padding:27px 24px;grid-template-columns:244px minmax(0,1fr);gap:24px;align-items:start}
+nav{border:1px solid var(--line);border-radius:17px;padding:12px;top:24px;box-shadow:0 8px 26px rgba(24,49,81,.035)}
+nav:before{content:'ΕΝΟΤΗΤΕΣ';display:block;padding:13px 12px 9px;color:#98a7b9;font-size:10px;font-weight:800;letter-spacing:.13em}
+nav:after{content:'TSERTOS · Agency Management';display:block;font-size:11px;color:#97a4b4;padding:18px 12px 8px;border-top:1px solid #eef0f4;margin-top:12px}
+nav button{font-size:14px;letter-spacing:-.01em;padding:13px 13px;border-radius:10px;margin:3px 0;transition:background .15s,transform .15s;color:#4e6178}
+nav button:hover{background:#f1f5fb;transform:translateX(2px);filter:none}
+nav button.active{background:#e8f1fb;color:#17538b;box-shadow:inset 3px 0 #367ab8}
+main{min-width:0} .panel{border:1px solid var(--line);border-radius:17px;padding:24px;box-shadow:0 9px 28px rgba(24,49,81,.035);margin-bottom:20px}
+.titlebar{margin-bottom:22px}.titlebar h2{font-size:23px;letter-spacing:-.035em;font-weight:780}h3{color:#263d56;letter-spacing:-.025em}
+.grid{gap:15px}.stat{padding:21px;border-radius:14px;background:#fff;box-shadow:0 3px 12px #112c4b05;border-color:#e4eaf3;position:relative;overflow:hidden}
+.stat:before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,#2c78ba,#6aa6d9)}
+.stat strong{font-size:32px;color:#183652;letter-spacing:-.05em;line-height:1.2}
+.muted{color:var(--muted)}button{background:#286ba9;border-radius:10px;padding:11px 16px;font-weight:640;font-size:13px;transition:transform .14s,filter .14s,background .14s}
+button:not(:disabled):hover{filter:brightness(.95);transform:translateY(-1px)}button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid #90bdec;outline-offset:2px}
+button.ghost{color:#285078;background:#edf3fa}button.light{color:#24598a;border-color:#d4dfeb;background:#f9fbfe}
+input,textarea,select{border:1px solid #d5dfeb;border-radius:10px;padding:12px 13px;background:#fff;box-shadow:0 1px 1px #0e2f4d05;transition:border .15s,box-shadow .15s}
+input:focus,textarea:focus,select:focus{border-color:#5a9ed7;box-shadow:0 0 0 3px #dceeff}
+label{color:#425773;font-weight:700;font-size:12px;letter-spacing:.005em;margin-top:15px}
+.warn{background:#fff8e9;border-color:#f0dcad;color:#72551c;font-size:13px;line-height:1.55}.notice{font-size:14px}
+.record{border:1px solid #e6ecf4;border-radius:13px;padding:16px;margin:12px 0;background:#fff;box-shadow:0 2px 6px #19395704}
+.split{grid-template-columns:minmax(230px,300px) minmax(0,1fr);gap:20px}.listbtn{border-radius:12px;background:#fff;padding:15px;margin-bottom:8px;line-height:1.35}.listbtn:hover{background:#f4f8fc}.listbtn.selected{background:#e9f3ff;border-color:#8fb5dc}
+.sectionhead{margin-top:24px}th{background:#f6f8fc;color:#647994;font-size:12px;letter-spacing:.018em}td,th{padding:12px 10px}.tablewrap{border:1px solid #ecf0f5;border-radius:12px;overflow:auto}
+details{padding:13px 15px;border-radius:12px;border-color:#e3eaf3;background:#fbfcfe}summary{color:#23547d}
+#toast{border-radius:13px;box-shadow:0 12px 30px #152c4b26;max-width:min(460px,calc(100vw - 30px));z-index:100}
+#login{width:100%;max-width:590px;margin:18px auto;padding:30px 32px}
+#login .titlebar h2{font-size:26px}#login p{line-height:1.65}#login .warn{margin:18px 0}#token{font-size:14px}
+#signin,#signout{margin:14px 0 3px}.token-preferences{margin:14px 0 6px;background:#f4f8fc;border:1px solid #e3ebf5;padding:13px 14px;border-radius:11px}.token-preferences label{font-size:13px;display:flex;align-items:flex-start;gap:8px;font-weight:600;margin:0;color:#415976}.token-preferences input{width:18px;height:18px;margin:0;flex:none;box-shadow:none}.token-note{display:block;font-size:12px;color:#708198;margin:6px 0 0 26px;line-height:1.5}.remember-actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:12px}.auth-hint{background:#ecf6f4;border:1px solid #cfe7de;color:#28665c;border-radius:9px;padding:11px 12px;font-size:13px}
+@media(min-width:1250px){#login{max-width:660px}.layout:has(#login:not(.hidden)){display:block;max-width:960px}.layout:has(#login:not(.hidden)) main{width:100%}}
+@media(max-width:900px){.layout{grid-template-columns:1fr;padding:15px;gap:14px}nav{position:static;display:flex;overflow:auto;gap:5px;border-radius:13px;scrollbar-width:thin;padding:9px}nav:before,nav:after{display:none}nav button{width:auto;white-space:nowrap;flex-shrink:0;padding:11px 14px}nav button.active{box-shadow:inset 0 -3px #367ab8}header{padding:14px 19px}header h1{font-size:20px}.split{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:620px){header{min-height:74px}header h1{font-size:18px}header h1:before{width:29px;height:29px;font-size:17px;margin-right:8px}header small{font-size:11px;margin-left:37px}.layout{padding:10px}.panel{padding:15px;border-radius:13px}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.stat{padding:12px}.stat strong{font-size:25px}.titlebar h2{font-size:21px}.row,.row3{grid-template-columns:1fr}#login{padding:22px 18px;margin:9px auto}.flex{gap:7px}button{padding:11px 12px}.tablewrap{margin:0 -4px}nav{margin-bottom:3px}}
+@media print{body{background:white!important}header,nav,#toast,.token-preferences{display:none!important}.layout{display:block;padding:0}.panel{border:0;box-shadow:none}.stat:before{display:none}.record,.stat{box-shadow:none}}
 </style><script src="https://cdn.apple-cloudkit.com/ck/2/cloudkit.js"></script></head><body>
 <header><div><h1>TSERTOS <span style="font-weight:400">Agency Performance</span></h1><small>Διαχείριση ασφαλιστών · Ιδιωτικό CloudKit</small></div><div id="cloudStatus"><span class="pill">Εκτός σύνδεσης</span></div></header>
 <div class="layout"><nav id="nav" class="hidden noprint"><button data-page="dashboard" class="active">▦ Επισκόπηση</button><button data-page="agents">♙ Ασφαλιστές</button><button data-page="meetings">▤ Συναντήσεις</button><button data-page="clients">⌕ Πελάτες / Ιστορικό</button><button data-page="tasks">☑ Εκκρεμότητες</button><button data-page="goals">◎ Ετήσιοι στόχοι</button><button data-page="reports">▣ Αναφορές PDF</button></nav>
-<main><section id="login" class="panel maxw"><div class="titlebar"><h2>Σύνδεση Apple iCloud</h2></div><p>Η εφαρμογή διαβάζει και αποθηκεύει αποκλειστικά στην <strong>CloudKit Private Database</strong> του συνδεδεμένου Apple Account.</p><div class="warn">Έκδοση ανάπτυξης. Μη χρησιμοποιείς ακόμη πραγματικά προσωπικά δεδομένα πελατών πριν ολοκληρωθούν οι δοκιμές και η μετάβαση σε Production. Για τη φόρτωση όλων των εγγραφών απαιτείται Queryable index στο πεδίο recordName για κάθε Record Type.</div><label for="token">CloudKit Web API Token</label><input id="token" type="password" placeholder="Επικόλληση API Token" autocomplete="off"><div class="flex" style="margin-top:12px"><button id="init">Ενεργοποίηση CloudKit</button><span class="muted small">Το token δεν αποθηκεύεται από την εφαρμογή σε δική της βάση.</span></div><div id="signin"></div><div id="signout"></div><p id="loginStatus" class="muted">Δεν έχει πραγματοποιηθεί σύνδεση.</p></section>
+<main><section id="login" class="panel maxw"><div class="titlebar"><h2>Σύνδεση Apple iCloud</h2></div><p>Η εφαρμογή διαβάζει και αποθηκεύει αποκλειστικά στην <strong>CloudKit Private Database</strong> του συνδεδεμένου Apple Account.</p><div class="warn">Έκδοση ανάπτυξης. Μη χρησιμοποιείς ακόμη πραγματικά προσωπικά δεδομένα πελατών πριν ολοκληρωθούν οι δοκιμές και η μετάβαση σε Production. Για τη φόρτωση όλων των εγγραφών απαιτείται Queryable index στο πεδίο recordName για κάθε Record Type.</div><label for="token">CloudKit Web API Token</label><input id="token" type="password" placeholder="Επικόλληση API Token" autocomplete="off"><div class="token-preferences"><label><input id="rememberToken" type="checkbox" checked> Να θυμάται το API Token σε αυτόν τον browser</label><span class="token-note">Αυτόματη ενεργοποίηση στις επόμενες επισκέψεις. Το token αποθηκεύεται τοπικά στον browser, όχι στη βάση πελατών ή στο GitHub. Προτείνεται μόνο σε προσωπική συσκευή.</span></div><div class="remember-actions"><button id="init">Σύνδεση CloudKit</button><button type="button" class="ghost" id="forgetToken">Διαγραφή αποθηκευμένου token</button></div><p id="tokenHint" class="auth-hint hidden">Βρέθηκε αποθηκευμένο API Token. Γίνεται αυτόματη σύνδεση στο CloudKit…</p><div id="signin"></div><div id="signout"></div><p id="loginStatus" class="muted">Δεν έχει πραγματοποιηθεί σύνδεση.</p></section>
 <section id="app" class="hidden"><div id="content"></div></section></main></div><div id="toast" role="status"></div>
 <script>
 'use strict';
@@ -56,7 +95,53 @@ async function queryAll(type){let results=[],marker=null,loops=0;do{const reques
 async function reload(){if(!state.authenticated)return;setBusy(true);try{const errors=[];for(const t of TYPES){try{state.records[t]=await queryAll(t)}catch(e){state.records[t]=[];errors.push(`${t}: ${e.message||e}`);}}render();if(errors.length){toast('Μερικά στοιχεία δεν φορτώθηκαν:\n'+errors.join('\n'),true)}else toast('Ενημερώθηκαν όλες οι καταχωρίσεις από το iCloud.')}finally{setBusy(false)}}
 function setBusy(x){$('cloudStatus').innerHTML=x?'<span class="pill">Συγχρονισμός…</span>':`<span class="pill">● iCloud συνδεδεμένο</span>`}
 function authenticated(user){state.authenticated=!!user;$('app').classList.toggle('hidden',!user);$('nav').classList.toggle('hidden',!user);$('login').classList.toggle('hidden',!!user);if(user){setBusy(false);reload()}else{state.records={};$('loginStatus').textContent='Συνδέσου με το Apple Account μέσω του κουμπιού της Apple.';$('cloudStatus').innerHTML='<span class="pill">Εκτός σύνδεσης</span>'}}
-$('init').onclick=async()=>{if(!window.CloudKit)return toast('Δεν φορτώθηκε το CloudKit JS.',true);const token=$('token').value.trim();if(!token)return toast('Συμπλήρωσε το API Token.',true);$('init').disabled=true;try{CloudKit.configure({locale:'el-gr',containers:[{containerIdentifier:'iCloud.com.tsertos.agencyperformance',environment:'development',apiTokenAuth:{apiToken:token,persist:true,signInButton:{id:'signin',theme:'black'},signOutButton:{id:'signout',theme:'black'}}}]});state.container=CloudKit.getDefaultContainer();state.db=state.container.privateCloudDatabase;const u=await state.container.setUpAuth();authenticated(u);state.container.whenUserSignsIn().then(authenticated).catch(err);state.container.whenUserSignsOut().then(()=>authenticated(null)).catch(err);$('token').value='';$('loginStatus').textContent=u?'Σύνδεση επιτυχής.':'Πάτησε Sign in with Apple.'}catch(e){$('init').disabled=false;err(e)}};
+// Το CloudKit Web API Token είναι public client token (όχι private server key).
+// Το localStorage το διατηρεί μόνο σε αυτό το browser profile. Η πρόσβαση
+// στην Private Database εξακολουθεί να απαιτεί Apple authentication.
+const TOKEN_STORAGE_KEY='tsertos_agency_cloudkit_web_token_v1';
+function storedToken(){try{return localStorage.getItem(TOKEN_STORAGE_KEY)||''}catch{return ''}}
+function setStoredToken(token){try{localStorage.setItem(TOKEN_STORAGE_KEY,token);return true}catch{return false}}
+function forgetStoredToken(){try{localStorage.removeItem(TOKEN_STORAGE_KEY)}catch{}}
+async function initializeCloudKit(rawToken,fromSaved=false){
+ if(!window.CloudKit){toast('Δεν φορτώθηκε το CloudKit JS. Δοκίμασε ανανέωση.',true);return}
+ const token=String(rawToken||'').trim();if(!token){toast('Συμπλήρωσε το API Token.',true);return}
+ $('init').disabled=true;
+ try{
+  CloudKit.configure({locale:'el-gr',containers:[{containerIdentifier:'iCloud.com.tsertos.agencyperformance',environment:'development',apiTokenAuth:{apiToken:token,persist:true,signInButton:{id:'signin',theme:'black'},signOutButton:{id:'signout',theme:'black'}}}]});
+  state.container=CloudKit.getDefaultContainer();state.db=state.container.privateCloudDatabase;
+  const u=await state.container.setUpAuth();
+  if($('rememberToken').checked){if(!setStoredToken(token))toast('Ο browser δεν επιτρέπει τοπική αποθήκευση του token.',true)}else forgetStoredToken();
+  authenticated(u);
+  state.container.whenUserSignsIn().then(authenticated).catch(err);
+  state.container.whenUserSignsOut().then(()=>authenticated(null)).catch(err);
+  $('token').value='';
+  $('loginStatus').textContent=u?'Σύνδεση επιτυχής.':'Πάτησε Sign in with Apple για ασφαλή είσοδο.';
+  $('tokenHint').classList.add('hidden');
+ }catch(e){
+  $('init').disabled=false;
+  $('tokenHint').classList.add('hidden');
+  if(fromSaved){forgetStoredToken();$('loginStatus').textContent='Δεν έγινε αυτόματη σύνδεση. Εισήγαγε ξανά το Web API Token.'}
+  err(e)
+ }
+}
+$('init').onclick=()=>initializeCloudKit($('token').value);
+$('forgetToken').onclick=()=>{
+ forgetStoredToken();$('rememberToken').checked=false;
+ $('tokenHint').classList.add('hidden');
+ toast('Το αποθηκευμένο API Token διαγράφηκε από αυτόν τον browser.');
+};
+$('rememberToken').onchange=()=>{if(!$('rememberToken').checked)forgetStoredToken()};
+function reconnectSavedToken(){
+ const token=storedToken();if(!token)return;
+ $('rememberToken').checked=true;$('tokenHint').classList.remove('hidden');
+ if(window.CloudKit){initializeCloudKit(token,true);return}
+ let attempts=0;
+ const clock=setInterval(()=>{
+  if(window.CloudKit){clearInterval(clock);initializeCloudKit(token,true)}
+  else if(++attempts>=30){clearInterval(clock);$('tokenHint').classList.add('hidden');$('loginStatus').textContent='Αποτυχία φόρτωσης CloudKit JS. Ανανεώστε τη σελίδα.'}
+ },200);
+}
+reconnectSavedToken();
 function page(name){state.page=name;state.editing=null;document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===name));render()}
 document.querySelectorAll('nav button').forEach(b=>b.addEventListener('click',()=>page(b.dataset.page)));
 function render(){if(!state.authenticated)return;const m={dashboard:dashboard,agents:agents,meetings:meetings,clients:clients,tasks:tasks,goals:goals,reports:reports};$('content').innerHTML=m[state.page]();bind()}

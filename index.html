@@ -41,7 +41,7 @@ details{padding:13px 15px;border-radius:12px;border-color:#e3eaf3;background:#fb
 @media(max-width:620px){header{min-height:74px}header h1{font-size:18px}header h1:before{width:29px;height:29px;font-size:17px;margin-right:8px}header small{font-size:11px;margin-left:37px}.layout{padding:10px}.panel{padding:15px;border-radius:13px}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.stat{padding:12px}.stat strong{font-size:25px}.titlebar h2{font-size:21px}.row,.row3{grid-template-columns:1fr}#login{padding:22px 18px;margin:9px auto}.flex{gap:7px}button{padding:11px 12px}.tablewrap{margin:0 -4px}nav{margin-bottom:3px}}
 @media print{body{background:white!important}header,nav,#toast,.token-preferences{display:none!important}.layout{display:block;padding:0}.panel{border:0;box-shadow:none}.stat:before{display:none}.record,.stat{box-shadow:none}}
 
-/* TSERTOS v3.3 - premium orange visual language */
+/* TSERTOS v3.4 - premium orange visual language */
 :root{--ink:#25242b;--muted:#77747a;--navy:#242329;--blue:#f36b13;--line:#f0e2d9;--canvas:#faf7f5;--teal:#ec720d}
 body{background:radial-gradient(circle at 87% 1%,#ffe8da 0,transparent 35%),#faf7f5;color:#2b292a}
 header{background:linear-gradient(112deg,#24232a 0%,#30262a 66%,#8d3b14 100%);box-shadow:0 5px 22px #4f260e15}
@@ -72,7 +72,13 @@ th{background:#fff4ed;color:#6b4935}
 a{color:#d65b0c}
 @media(max-width:900px){nav button.active{box-shadow:inset 0 -3px #f16a19;border-left:0}}
 @media print{body{background:#fff!important}header,nav,.noprint,#toast{display:none!important}.stat{box-shadow:none}.panel{box-shadow:none;border:0}}
-</style><script src="https://cdn.apple-cloudkit.com/ck/2/cloudkit.js"></script></head><body>
+@media print{
+ body.printing-report header,body.printing-report nav,body.printing-report #toast{display:none!important}
+ body.printing-report .layout,body.printing-report main,body.printing-report #app,body.printing-report #content,body.printing-report #reportOutput{display:block!important;position:static!important;padding:0!important;margin:0!important;background:white!important;max-width:none!important}
+ body.printing-report #content>.panel>.titlebar,body.printing-report #content>.panel>.maxw,body.printing-report #reportOutput>.panel>.noprint{display:none!important}
+ body.printing-report .reportSheet{border:0;box-shadow:none;padding:0!important}
+}
+button.danger{border:1px solid #e6aaaa;color:#ac3333;background:#fff4f4;box-shadow:none}button.danger:hover{background:#ffe5e5}</style><script src="https://cdn.apple-cloudkit.com/ck/2/cloudkit.js"></script></head><body>
 <header><div><h1>TSERTOS <span style="font-weight:400">Agency Performance</span></h1><small>Διαχείριση ασφαλιστών · Ιδιωτικό CloudKit</small></div><div id="cloudStatus"><span class="pill">Εκτός σύνδεσης</span></div></header>
 <div class="layout"><nav id="nav" class="hidden noprint"><button data-page="dashboard" class="active">▦ Επισκόπηση</button><button data-page="agents">♙ Ασφαλιστές</button><button data-page="meetings">▤ Συναντήσεις</button><button data-page="clients">⌕ Πελάτες / Ιστορικό</button><button data-page="tasks">☑ Εκκρεμότητες</button><button data-page="goals">◎ Ετήσιοι στόχοι</button><button data-page="reports">▣ Αναφορές PDF</button></nav>
 <main><section id="login" class="panel maxw"><div class="titlebar"><h2>Σύνδεση Apple iCloud</h2></div><p>Η εφαρμογή διαβάζει και αποθηκεύει αποκλειστικά στην <strong>CloudKit Private Database</strong> του συνδεδεμένου Apple Account.</p><div class="warn">Έκδοση ανάπτυξης. Μη χρησιμοποιείς ακόμη πραγματικά προσωπικά δεδομένα πελατών πριν ολοκληρωθούν οι δοκιμές και η μετάβαση σε Production. Για τη φόρτωση όλων των εγγραφών απαιτείται Queryable index στο πεδίο recordName για κάθε Record Type.</div><label for="token">CloudKit Web API Token</label><input id="token" type="password" placeholder="Επικόλληση API Token" autocomplete="off"><div class="token-preferences"><label><input id="rememberToken" type="checkbox" checked> Να θυμάται το API Token σε αυτόν τον browser</label><span class="token-note">Αυτόματη ενεργοποίηση στις επόμενες επισκέψεις. Το token αποθηκεύεται τοπικά στον browser, όχι στη βάση πελατών ή στο GitHub. Προτείνεται μόνο σε προσωπική συσκευή.</span></div><div class="remember-actions"><button id="init">Σύνδεση CloudKit</button><button type="button" class="ghost" id="forgetToken">Διαγραφή αποθηκευμένου token</button></div><p id="tokenHint" class="auth-hint hidden">Βρέθηκε αποθηκευμένο API Token. Γίνεται αυτόματη σύνδεση στο CloudKit…</p><div id="signin"></div><div id="signout"></div><p id="loginStatus" class="muted">Δεν έχει πραγματοποιηθεί σύνδεση.</p></section>
@@ -199,7 +205,7 @@ function agentDetail(k){const goal=arr('AnnualTargets').filter(r=>f(r,'agentID')
 function meetings(){const chosen=find('Meetings',state.meeting);const ag=state.agent;let items=[...arr('Meetings')].filter(x=>!ag||f(x,'agentID')===ag).sort((a,b)=>String(f(b,'meetingDate')).localeCompare(String(f(a,'meetingDate'))));return sect('Συναντήσεις με ασφαλιστές',`<div class="flex noprint">${button('+ Νέα συνάντηση','newMeeting')}${button('Ανανέωση','reload','ghost')}</div><div class="split"><div><label>Φίλτρο ασφαλιστή</label><select id="meetingAgentFilter">${sel(arr('Agents').map(x=>[id(x),agentName(id(x))]),ag,'Όλοι οι ασφαλιστές')}</select><h3>Ιστορικό συναντήσεων</h3>${items.map(x=>`<button class="listbtn ${state.meeting===id(x)?'selected':''}" data-action="openMeeting|${id(x)}"><strong>${fmtDate(f(x,'meetingDate'))}</strong><br>${esc(agentName(f(x,'agentID')))}<br><span class="small muted">${arr('Appointments').filter(a=>f(a,'meetingID')===id(x)).length} ραντεβού</span></button>`).join('')||'<p class="muted">Δεν υπάρχουν συναντήσεις.</p>'}</div><div>${state.editing==='newMeeting'?meetingForm():chosen?meetingDetail(chosen):'<p class="muted">Επίλεξε μία παλαιότερη συνάντηση ή δημιούργησε νέα.</p>'}</div></div>`) }
 function meetingForm(){return `<h3>Νέα συνάντηση</h3><form id="meetingForm">${select('agentID','Ασφαλιστής',arr('Agents').map(r=>[id(r),agentName(id(r))]),state.agent)}${fld('meetingDate','Ημερομηνία συνάντησης',today(),'date',true)}${textarea('generalNotes','Γενικές σημειώσεις')}${textarea('decisions','Αποφάσεις και οδηγίες')}${fld('nextMeetingDate','Επόμενη συνάντηση','','date')}<button type="submit">Αποθήκευση συνάντησης</button></form><p class="muted small">Μετά την αποθήκευση θα προσθέσεις ραντεβού και εκκρεμότητες στην ίδια συνάντηση.</p>`}
 function appointmentRecord(x){return `<div class="record"><div class="flex"><strong>${esc(clientName(f(x,'clientID')))}</strong><span class="pill">${esc(f(x,'status')||'Χωρίς κατάσταση')}</span></div><p><strong>Ραντεβού:</strong> ${fmtDate(f(x,'appointmentDate'))} · ${esc(f(x,'insuranceType'))}</p><p><strong>Αποτέλεσμα:</strong> ${esc(f(x,'result'))}</p><p><strong>Τι ειπώθηκε:</strong> ${esc(f(x,'comments'))||'—'}</p><p><strong>Επόμενη ενέργεια:</strong> ${esc(f(x,'nextAction'))||'—'} ${f(x,'dueDate')?'· μέχρι '+fmtDate(f(x,'dueDate')):''}</p></div>`}
-function meetingDetail(x){let related=arr('Appointments').filter(r=>f(r,'meetingID')===id(x)),tasks=arr('Tasks').filter(r=>f(r,'meetingID')===id(x));return `<div class="titlebar"><h3>${esc(meetingLabel(x))}</h3>${button('PDF συνάντησης','meetingPDF|'+id(x),'ghost noprint')}</div><div class="record"><p><strong>Γενικές σημειώσεις</strong></p><p>${esc(f(x,'generalNotes'))||'—'}</p><p><strong>Αποφάσεις</strong></p><p>${esc(f(x,'decisions'))||'—'}</p><p><strong>Επόμενη συνάντηση:</strong> ${fmtDate(f(x,'nextMeetingDate'))}</p></div><h3 class="sectionhead">Ραντεβού και πελάτες (${related.length})</h3>${related.map(appointmentRecord).join('')||'<p class="muted">Δεν έχουν προστεθεί ραντεβού.</p>'}<details><summary>+ Προσθήκη ραντεβού / ενημέρωσης πελάτη</summary>${appointmentForm(x)}</details><h3 class="sectionhead">Εκκρεμότητες (${tasks.length})</h3>${tasks.map(taskLine).join('')||'<p class="muted">Δεν έχουν προστεθεί εκκρεμότητες.</p>'}<details><summary>+ Νέα εκκρεμότητα</summary>${taskForm(x)}</details><h3 class="sectionhead">Ανοιχτές εκκρεμότητες προηγούμενων συναντήσεων</h3>${arr('Tasks').filter(t=>f(t,'agentID')===f(x,'agentID')&&f(t,'status')!=='Ολοκληρώθηκε'&&f(t,'meetingID')!==id(x)).map(taskLine).join('')||'<p class="muted">Καμία ανοιχτή εκκρεμότητα.</p>'}`}
+function meetingDetail(x){let related=arr('Appointments').filter(r=>f(r,'meetingID')===id(x)),tasks=arr('Tasks').filter(r=>f(r,'meetingID')===id(x));return `<div class="titlebar"><h3>${esc(meetingLabel(x))}</h3>${button('PDF συνάντησης','meetingPDF|'+id(x),'ghost noprint')}${button('Διαγραφή συνάντησης','deleteMeeting|'+id(x),'ghost noprint danger')}</div><div class="record"><p><strong>Γενικές σημειώσεις</strong></p><p>${esc(f(x,'generalNotes'))||'—'}</p><p><strong>Αποφάσεις</strong></p><p>${esc(f(x,'decisions'))||'—'}</p><p><strong>Επόμενη συνάντηση:</strong> ${fmtDate(f(x,'nextMeetingDate'))}</p></div><h3 class="sectionhead">Ραντεβού και πελάτες (${related.length})</h3>${related.map(appointmentRecord).join('')||'<p class="muted">Δεν έχουν προστεθεί ραντεβού.</p>'}<details><summary>+ Προσθήκη ραντεβού / ενημέρωσης πελάτη</summary>${appointmentForm(x)}</details><h3 class="sectionhead">Εκκρεμότητες (${tasks.length})</h3>${tasks.map(taskLine).join('')||'<p class="muted">Δεν έχουν προστεθεί εκκρεμότητες.</p>'}<details><summary>+ Νέα εκκρεμότητα</summary>${taskForm(x)}</details><h3 class="sectionhead">Ανοιχτές εκκρεμότητες προηγούμενων συναντήσεων</h3>${arr('Tasks').filter(t=>f(t,'agentID')===f(x,'agentID')&&f(t,'status')!=='Ολοκληρώθηκε'&&f(t,'meetingID')!==id(x)).map(taskLine).join('')||'<p class="muted">Καμία ανοιχτή εκκρεμότητα.</p>'}`}
 function appointmentForm(m){return `<form id="appointmentForm"><div class="row">${select('clientID','Υπάρχων πελάτης',arr('Clients').map(c=>[id(c),clientName(id(c))]))}${fld('newClient','Ή νέο ονοματεπώνυμο','','text')}</div><p class="muted small">Επίλεξε υπάρχοντα πελάτη ή γράψε νέο ονοματεπώνυμο. Έλεγξε για διπλή εγγραφή πριν αποθηκεύσεις.</p><div class="row">${fld('appointmentDate','Ημερομηνία ραντεβού',dateField(f(m,'meetingDate')),'date',true)}${select('status','Κατάσταση',[['Προγραμματισμένο','Προγραμματισμένο'],['Πραγματοποιήθηκε','Πραγματοποιήθηκε'],['Ακυρώθηκε','Ακυρώθηκε'],['Δεν προσήλθε','Δεν προσήλθε']],'Πραγματοποιήθηκε')}${select('insuranceType','Ασφαλιστικό ενδιαφέρον',['Ζωή','Υγεία','Σύνταξη','Αυτοκίνητο','Κατοικία','Επιχείρηση','Άλλο'].map(x=>[x,x]))}${select('result','Αποτέλεσμα',['Σε εξέλιξη','Θετικό','Αρνητικό','Έκλεισε συμβόλαιο'].map(x=>[x,x]))}</div>${textarea('comments','Τι είπε ο ασφαλιστής / τι συζητήθηκε')}${textarea('nextAction','Επόμενη ενέργεια')}${fld('dueDate','Προθεσμία','','date')}<input type="hidden" name="meetingID" value="${esc(id(m))}"><button type="submit">Αποθήκευση ραντεβού</button></form>`}
 function taskLine(t){return `<div class="record"><div class="flex"><strong>${esc(f(t,'title'))}</strong><span class="pill">${esc(f(t,'status')||'Ανοιχτή')}</span></div><p>${esc(f(t,'description'))}</p><p class="small muted">${esc(clientName(f(t,'clientID')))} · Προθεσμία: ${fmtDate(f(t,'dueDate'))} · ${esc(agentName(f(t,'agentID')))}</p>${f(t,'status')==='Ολοκληρώθηκε'?'':button('✓ Ολοκληρώθηκε',`finishTask|${id(t)}`,'light noprint')}</div>`}
 function taskForm(meeting=null){return `<form id="taskForm"><div class="row">${meeting?`<input type="hidden" name="agentID" value="${esc(f(meeting,'agentID'))}">`:select('agentID','Ασφαλιστής',arr('Agents').map(r=>[id(r),agentName(id(r))]))}${select('clientID','Πελάτης (προαιρετικό)',arr('Clients').map(r=>[id(r),clientName(id(r))]))}</div>${fld('title','Εκκρεμότητα / τίτλος','','text',true)}${textarea('description','Περιγραφή') }<div class="row">${fld('dueDate','Προθεσμία','','date')}${select('priority','Προτεραιότητα',['Κανονική','Υψηλή','Χαμηλή'].map(x=>[x,x]),'Κανονική')}</div><input type="hidden" name="meetingID" value="${esc(meeting?id(meeting):'')}"><button type="submit">Αποθήκευση εκκρεμότητας</button></form>`}
@@ -216,33 +222,77 @@ else if(n==='clientForm'){if(!data.firstName||!data.lastName)throw Error('Συμ
 else if(n==='appointmentForm'){const meeting=find('Meetings',data.meetingID);if(!meeting)throw Error('Δεν βρέθηκε η συνάντηση.');let client=data.clientID;if(data.newClient.trim()){const fullName=str(data.newClient).replace(/\s+/g,' ');const existing=arr('Clients').find(x=>norm(f(x,'fullName'))===norm(fullName));if(existing){throw Error('Βρέθηκε πελάτης με ίδιο ονοματεπώνυμο. Επίλεξε τον σωστό από τη λίστα ή δημιούργησε πελάτη ξεχωριστά στην καρτέλα Πελάτες.')}else{if(client)throw Error('Διάλεξε είτε υπάρχοντα είτε νέο πελάτη.');let bits=fullName.split(' ');if(bits.length<2)throw Error('Συμπλήρωσε όνομα και επώνυμο πελάτη.');const c=await save('Clients',{firstName:bits.shift(),lastName:bits.join(' '),fullName,agentID:f(meeting,'agentID')});client=id(c)}}if(!client)throw Error('Επίλεξε ή δημιούργησε πελάτη.');result=await save('Appointments',{...data,clientID:client,agentID:f(meeting,'agentID')});}
 else if(n==='taskForm'){if(!data.agentID||!str(data.title))throw Error('Χρειάζεται ασφαλιστής και τίτλος εκκρεμότητας.');result=await save('Tasks',{...data,status:'Ανοιχτή'});}
 else if(n==='goalForm'){if(!data.agentID||!data.year)throw Error('Συμπλήρωσε ασφαλιστή και έτος.');const existing=arr('AnnualTargets').find(x=>f(x,'agentID')===data.agentID&&Number(f(x,'year'))===Number(data.year));const edit=find('AnnualTargets',state.editing);if(existing&&id(existing)!==id(edit))throw Error('Υπάρχει ήδη στόχος για αυτόν τον ασφαλιστή και το έτος. Επίλεξε Επεξεργασία.');result=await save('AnnualTargets',data,edit);state.editing=null}
-else if(n==='reportForm'){if(!data.agentID)throw Error('Επίλεξε ασφαλιστή.');if(!data.from||!data.to||data.from>data.to)throw Error('Έλεγξε τις ημερομηνίες.');$('reportOutput').innerHTML=`<div class="panel printReport"><div class="flex noprint">${button('🖨 Εκτύπωση / PDF','print')}${button('Απόκρυψη προεπισκόπησης','hidePreview','ghost')}</div>${reportHTML(data.agentID,data.from,data.to,form.elements.personal.checked)}</div>`;toast('Η αναφορά δημιουργήθηκε. Επίλεξε Εκτύπωση / PDF.');return}
+else if(n==='reportForm'){if(!data.agentID)throw Error('Επίλεξε ασφαλιστή.');if(!data.from||!data.to||data.from>data.to)throw Error('Έλεγξε τις ημερομηνίες.');$('reportOutput').innerHTML=`<div class="panel printReport"><div class="flex noprint">${button('🖨 Εκτύπωση / PDF','print')}${button('Απόκρυψη προεπισκόπησης','hidePreview','ghost')}</div>${reportHTML(data.agentID,data.from,data.to,form.elements.personal.checked)}</div>`;const printBtn=$('reportOutput').querySelector('[data-action="print"]');
+if(printBtn)printBtn.addEventListener('click',printReportInWindow);
+const hideBtn=$('reportOutput').querySelector('[data-action="hidePreview"]');
+if(hideBtn)hideBtn.addEventListener('click',()=>{$('reportOutput').innerHTML='';});
+toast('Η αναφορά δημιουργήθηκε. Πάτησε Εκτύπωση / PDF.');return}
 if(result){toast('Αποθηκεύτηκε επιτυχώς στο ιδιωτικό iCloud.');render()}}
 catch(e){err(e)}}
 function printReportInWindow(){
  const preview=document.querySelector('#reportOutput .reportSheet');
  if(!preview){toast('Πρώτα πάτησε «Προβολή αναφοράς».',true);return;}
- // Open synchronously from the user's click so Chrome does not block the print window.
+ // This runs directly on the click: browsers will not treat it as an async popup.
  const win=window.open('','_blank');
- if(!win){toast('Ο Chrome μπλόκαρε το παράθυρο PDF. Επίτρεψε αναδυόμενα παράθυρα για αυτή τη σελίδα.',true);return;}
- const report=preview.cloneNode(true);
- const doc=win.document;
- doc.open();
- doc.write(`<!doctype html><html lang="el"><head><meta charset="utf-8"><title>TSERTOS - Αναφορά δραστηριότητας</title><style>
- @page{size:A4;margin:14mm 13mm}*{box-sizing:border-box}html,body{margin:0;padding:0;background:#fff;color:#252525;font-family:Arial,Helvetica,sans-serif;font-size:10pt;line-height:1.45}
- h2{color:#2e2e2e;font-size:19pt;margin:0 0 11pt;border-left:5px solid #f36b13;padding-left:10pt}h3{font-size:12pt;color:#333;margin:18pt 0 9pt;break-after:avoid}
- p{margin:7pt 0}hr{border:0;border-top:1px solid #c9c9c9;margin:14pt 0}.muted{color:#666}.small{font-size:9pt}
- .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8pt;margin:12pt 0}.stat{border:1px solid #f4cba9;background:#fff9f5;border-radius:6pt;padding:11pt 8pt;break-inside:avoid}.stat strong{font-size:19pt;display:block;margin-top:3pt;color:#de5300}
- table{width:100%;border-collapse:collapse;font-size:9pt;table-layout:auto}th,td{border-bottom:1px solid #ddd;padding:7pt 5pt;text-align:left;overflow-wrap:anywhere}th{background:#fff0e6}thead{display:table-header-group}
+ if(!win){
+  // Popup blocking fallback: let Chrome print the current page with special report-only CSS.
+  document.body.classList.add('printing-report');
+  window.addEventListener('afterprint',()=>document.body.classList.remove('printing-report'),{once:true});
+  window.print();
+  return;
+ }
+ const html=preview.innerHTML;
+ const sheet=`<!doctype html><html lang="el"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>TSERTOS - Αναφορά δραστηριότητας</title><style>
+ @page{size:A4;margin:13mm}*{box-sizing:border-box}html,body{margin:0;padding:0;background:#fff;color:#252525;font-family:Arial,Helvetica,sans-serif;font-size:10pt;line-height:1.45}
+ main{max-width:185mm;margin:16px auto}h2{font-size:19pt;margin:0 0 11pt;border-left:5px solid #f36b13;padding-left:10pt}h3{font-size:12pt;margin:16pt 0 9pt;break-after:avoid}
+ p{margin:7pt 0}hr{border:0;border-top:1px solid #ccc;margin:14pt 0}.muted{color:#666}.small{font-size:9pt}
+ .grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7pt;margin:12pt 0}.stat{border:1px solid #f4cba9;background:#fff9f5;border-radius:6pt;padding:11pt 8pt;break-inside:avoid}.stat strong{font-size:19pt;display:block;margin-top:3pt;color:#de5300}
+ table{width:100%;border-collapse:collapse;font-size:9pt}th,td{border-bottom:1px solid #ddd;padding:7pt 5pt;text-align:left;overflow-wrap:anywhere}th{background:#fff0e6}thead{display:table-header-group}
  .record{break-inside:avoid;border:1px solid #ddd;border-radius:5pt;padding:9pt;margin:9pt 0}.record h3{margin:2pt 0 8pt}.tablewrap{width:100%}
- @media print{body{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
- </style></head><body><main id="printArea"></main><script>
- window.addEventListener('load',()=>setTimeout(()=>{window.focus();window.print();},350));
- <\/script></body></html>`);
- doc.close();
- doc.getElementById('printArea').appendChild(doc.importNode(report,true));
+ .controls{position:sticky;top:0;background:#fff3ec;border-bottom:1px solid #edc8aa;padding:12px;display:flex;justify-content:center;gap:12px}
+ .controls button{font-size:15px;background:#ed5e0b;color:white;border:0;border-radius:8px;padding:12px 20px;cursor:pointer}
+ @media print{.controls{display:none!important}main{margin:0;max-width:none}body{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+ </style></head><body><div class="controls"><button onclick="window.print()">Εκτύπωση / Αποθήκευση PDF</button><button onclick="window.close()">Κλείσιμο</button></div><main>${html}</main></body></html>`;
+ win.document.open();win.document.write(sheet);win.document.close();
+ win.focus();
+ // The report remains visible with a working manual print button even if automatic printing is blocked.
+ win.addEventListener('load',()=>setTimeout(()=>{try{win.print()}catch(e){console.warn('Print dialog blocked',e)}},250),{once:true});
 }
-function bind(){document.querySelectorAll('#content form').forEach(form=>form.addEventListener('submit',async e=>{e.preventDefault();const button=form.querySelector('button[type=submit]');if(button)button.disabled=true;await onForm(form);if(button&&button.isConnected)button.disabled=false}));document.querySelectorAll('[data-action]').forEach(x=>x.addEventListener('click',async()=>{const [act,key]=x.dataset.action.split('|');try{if(act==='reload')await reload();else if(act==='pickAgent'){state.agent=key;render()}else if(act==='editAgent'){state.editing=key;pageKeep('agents')}else if(act==='cancelEdit'){state.editing=null;render()}else if(act==='agentMeetings'){state.agent=key;page('meetings')}else if(act==='newMeeting'){state.meeting='';state.editing='newMeeting';render()}else if(act==='openMeeting'){state.meeting=key;page('meetings')}else if(act==='clientDetails'){state.meeting=key;render()}else if(act==='searchClient'){state.client=$('clientQuery').value;state.meeting='';render()}else if(act==='finishTask'){const old=find('Tasks',key);if(!old)return;await save('Tasks',Object.fromEntries(FIELDS.Tasks.map(k=>[k,f(old,k)]).concat([['status','Ολοκληρώθηκε'],['completedAt',new Date().toISOString()]])),old);toast('Η εκκρεμότητα ολοκληρώθηκε.');render()}else if(act==='editGoal'){state.editing=key;render()}else if(act==='meetingPDF'){const m=find('Meetings',key);state.agent=f(m,'agentID');page('reports');toast('Στην αναφορά επίλεξε ημερομηνίες που καλύπτουν τη συνάντηση.')}else if(act==='print')printReportInWindow();else if(act==='hidePreview')$('reportOutput').innerHTML=''}catch(e){err(e)}}));const filter=$('meetingAgentFilter');if(filter)filter.onchange=()=>{state.agent=filter.value;state.meeting='';render()};const clientQ=$('clientQuery');if(clientQ)clientQ.onkeydown=e=>{if(e.key==='Enter'){state.client=clientQ.value;state.meeting='';render()}}}
+
+async function deleteCloudRecord(type,record){
+ if(!record)throw Error('Δεν βρέθηκε η εγγραφή '+type);
+ const res=await state.db.deleteRecords(record.recordName);
+ if(res?.hasErrors || (res?.errors&&res.errors.length)){
+  const problems=(res.errors||[]).map(e=>e.message||e.reason||e.serverErrorCode||JSON.stringify(e));
+  throw Error('Αποτυχία διαγραφής '+type+': '+problems.join(' / '));
+ }
+ const failed=(res?.records||[]).find(x=>x.serverErrorCode||x.reason||x.error);
+ if(failed)throw Error('Αποτυχία διαγραφής '+type+': '+(failed.reason||failed.serverErrorCode||failed.message));
+ // Verify CloudKit actually replied with a deleted record, rather than silently pretending success.
+ if(!res?.records?.some(r=>r.deleted===true || r.recordName===record.recordName)){
+  throw Error('Η διαγραφή δεν επιβεβαιώθηκε από το CloudKit. Κάνε ανανέωση πριν δοκιμάσεις ξανά.');
+ }
+ state.records[type]=arr(type).filter(r=>id(r)!==id(record));
+}
+async function deleteSelectedMeeting(key){
+ const meeting=find('Meetings',key);
+ if(!meeting)return toast('Η συνάντηση δεν βρέθηκε.',true);
+ const linkedAppointments=arr('Appointments').filter(x=>f(x,'meetingID')===key);
+ const linkedTasks=arr('Tasks').filter(x=>f(x,'meetingID')===key);
+ const label=agentName(f(meeting,'agentID'))+' — '+fmtDate(f(meeting,'meetingDate'));
+ if(!window.confirm('Να διαγραφεί οριστικά η συνάντηση '+label+';\\n\\nΘα διαγραφούν επίσης '+linkedAppointments.length+' ραντεβού και '+linkedTasks.length+' εκκρεμότητες αυτής της συνάντησης. Οι καρτέλες πελατών θα παραμείνουν.'))return;
+ if(!window.confirm('ΤΕΛΙΚΗ ΕΠΙΒΕΒΑΙΩΣΗ: Η διαγραφή από το iCloud δεν αναιρείται. Συνέχεια;'))return;
+ try{
+  setBusy(true);
+  for(const record of linkedAppointments)await deleteCloudRecord('Appointments',record);
+  for(const record of linkedTasks)await deleteCloudRecord('Tasks',record);
+  await deleteCloudRecord('Meetings',meeting);
+  state.meeting='';
+  toast('Διαγράφηκε η συνάντηση '+label+'.');
+  render();
+ }catch(e){err(e);await reload()}finally{setBusy(false)}
+}
+function bind(){document.querySelectorAll('#content form').forEach(form=>form.addEventListener('submit',async e=>{e.preventDefault();const button=form.querySelector('button[type=submit]');if(button)button.disabled=true;await onForm(form);if(button&&button.isConnected)button.disabled=false}));document.querySelectorAll('[data-action]').forEach(x=>x.addEventListener('click',async()=>{const [act,key]=x.dataset.action.split('|');try{if(act==='reload')await reload();else if(act==='pickAgent'){state.agent=key;render()}else if(act==='editAgent'){state.editing=key;pageKeep('agents')}else if(act==='cancelEdit'){state.editing=null;render()}else if(act==='agentMeetings'){state.agent=key;page('meetings')}else if(act==='newMeeting'){state.meeting='';state.editing='newMeeting';render()}else if(act==='openMeeting'){state.meeting=key;page('meetings')}else if(act==='clientDetails'){state.meeting=key;render()}else if(act==='searchClient'){state.client=$('clientQuery').value;state.meeting='';render()}else if(act==='finishTask'){const old=find('Tasks',key);if(!old)return;await save('Tasks',Object.fromEntries(FIELDS.Tasks.map(k=>[k,f(old,k)]).concat([['status','Ολοκληρώθηκε'],['completedAt',new Date().toISOString()]])),old);toast('Η εκκρεμότητα ολοκληρώθηκε.');render()}else if(act==='editGoal'){state.editing=key;render()}else if(act==='deleteMeeting')await deleteSelectedMeeting(key);else if(act==='meetingPDF'){const m=find('Meetings',key);state.agent=f(m,'agentID');page('reports');toast('Στην αναφορά επίλεξε ημερομηνίες που καλύπτουν τη συνάντηση.')}else if(act==='print')printReportInWindow();else if(act==='hidePreview')$('reportOutput').innerHTML=''}catch(e){err(e)}}));const filter=$('meetingAgentFilter');if(filter)filter.onchange=()=>{state.agent=filter.value;state.meeting='';render()};const clientQ=$('clientQuery');if(clientQ)clientQ.onkeydown=e=>{if(e.key==='Enter'){state.client=clientQ.value;state.meeting='';render()}}}
 function pageKeep(name){state.page=name;document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===name));render()}
 // Αυτόματη ανανέωση μόνο στην επισκόπηση, ώστε να μη χάνονται συμπληρωμένες φόρμες.
 setInterval(()=>{if(state.authenticated&&state.page==='dashboard'&&document.visibilityState==='visible')reload().catch(err)},60000);

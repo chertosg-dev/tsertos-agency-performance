@@ -1,0 +1,31 @@
+TSERTOS Agency Performance — Έκδοση 3 CloudKit (Development)
+
+1. Αποσυμπίεσε το ZIP και ανέβασε το αρχείο index.html στο δημόσιο GitHub repository
+   chertosg-dev/tsertos-agency-performance, κλάδος main, στη ρίζα (root).
+   Επειδή υπάρχει ήδη index.html, χρησιμοποίησε το GitHub web editor ή ανέβασμα που αντικαθιστά το αρχείο, και κάνε Commit changes.
+2. Άνοιξε https://chertosg-dev.github.io/tsertos-agency-performance/
+3. Στο CloudKit Console, χρησιμοποίησε το υπάρχον API Token του Development environment.
+   ΜΗΝ το βάζεις στον δημόσιο κώδικα του GitHub. Επικόλλησέ το μόνο στη φόρμα της εφαρμογής.
+4. Κάνε Sign in with Apple με το δικό σου Apple Account.
+5. Πρόσθεσε πρώτα μόνο ΔΟΚΙΜΑΣΤΙΚΑ δεδομένα.
+
+ΑΠΑΡΑΙΤΗΤΑ QUERYABLE INDEXES για πλήρη φόρτωση record types:
+  Agents         -> recordName (Queryable) — έχει ήδη δοκιμαστεί
+  Clients        -> recordName (Queryable)
+  Meetings       -> recordName (Queryable)
+  Appointments   -> recordName (Queryable)
+  Tasks          -> recordName (Queryable)
+  AnnualTargets  -> recordName (Queryable)
+Σε ορισμένες προβολές η Apple εμφανίζει το system field ως ___recordID. Επίλεξε το αντίστοιχο system field.
+Χωρίς αυτά τα ευρετήρια η πλήρης ανάκτηση ενδέχεται να αποτύχει. Η εφαρμογή εμφανίζει μήνυμα σφάλματος στην οθόνη.
+
+ΠΡΟΣΟΧΗ
+- Η έκδοση συνδέεται με Development Private Database.
+- Η Production Database είναι ξεχωριστή. Θα απαιτηθεί προαγωγή schema και αλλαγή της ρύθμισης environment στον κώδικα.
+- Δεν έχει ολοκληρωθεί ελεγχόμενη δοκιμή όλων των CloudKit εγγραφών σε πραγματικό iCloud λογαριασμό.
+- Για PDF: Αναφορές PDF > Προβολή αναφοράς > Εκτύπωση / PDF > Save as PDF (από browser).
+- Η εφαρμογή δεν περιλαμβάνει cloud λειτουργία αποθήκευσης των παραχθέντων PDF: τα αποθηκεύεις εσύ στο Files / iCloud Drive.
+- Οι στατιστικές μετρώνται βάσει των καταχωρίσεων που έκανες.
+- Τα ονόματα των πελατών αναζητούνται τοπικά στα ήδη φορτωμένα ιδιωτικά records· δεν αποστέλλονται σε υπηρεσία τρίτου.
+- Τα αρχεία HTML/CSS/JS φιλοξενούνται δημόσια στο GitHub Pages, τα δεδομένα αποθηκεύονται σε Private CloudKit Database.
+- Στην επισκόπηση γίνεται αυτόματη ανανέωση κάθε 60 δευτερόλεπτα και όταν επιστρέφεις στην καρτέλα. Σε άλλες οθόνες πάτησε «Ανανέωση iCloud» για να μη χαθούν στοιχεία που πληκτρολογείς (όχι live push).
